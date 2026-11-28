@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce8">
+  <meta name="description" content="MULHER+ — Cuide de você. Ame quem você é. Floresça todos os dias.">
+  <title>MULHER+ | Seu espaço de autocuidado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="MULHER+ início"><span class="brand-mark">M<span>+</span></span><span>MULHER<span class="brand-plus">+</span><small>SEU ESPAÇO DE CUIDADO</small></span></a>
+      <div class="profile-mini">
+        <div class="avatar" id="sideAvatar">🌷</div>
+        <div><strong id="sideName">Olá, floresça!</strong><small>Seu momento é agora</small></div>
+      </div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <span class="nav-caption">MENU PRINCIPAL</span>
+        <button class="nav-link active" data-page="inicio"><span>⌂</span> Início</button>
+        <button class="nav-link" data-page="alimentacao"><span>♡</span> Alimentação</button>
+        <button class="nav-link" data-page="exercicios"><span>✧</span> Exercícios</button>
+        <button class="nav-link" data-page="beleza"><span>❀</span> Beleza</button>
+        <button class="nav-link" data-page="saude"><span>＋</span> Saúde feminina</button>
+        <button class="nav-link" data-page="bemestar"><span>☾</span> Bem-estar</button>
+        <button class="nav-link" data-page="perfil"><span>◎</span> Meu perfil</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-quote">“Você merece o mesmo amor que oferece ao mundo.”</div>
+        <small>Feito com carinho para você ♡</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb">Seu espaço <span>/</span> <strong id="pageName">Início</strong></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="searchToggle" aria-label="Pesquisar">⌕</button>
+          <button class="user-chip" data-page="perfil"><span id="topAvatar">🌷</span><strong id="topName">Minha conta</strong></button>
+        </div>
+      </header>
+
+      <section class="search-panel hidden" id="searchPanel">
+        <input id="globalSearch" type="search" placeholder="Busque receitas, exercícios, autocuidado...">
+        <button class="btn btn-small" id="searchBtn">Pesquisar</button>
+      </section>
+
+      <div class="content" id="content">
+        <section class="page active" id="page-inicio">
+          <div class="welcome-row">
+            <div><p class="eyebrow">UM CARINHO PARA VOCÊ</p><h1>Olá, <span id="welcomeName">floresça</span>! <span class="wave">✿</span></h1><p class="muted">Respire fundo. Hoje é uma nova oportunidade de cuidar de si.</p></div>
+            <div class="date-pill" id="todayDate"></div>
+          </div>
+          <div class="hero">
+            <div class="hero-copy"><span class="hero-label">SEU MOMENTO DE FLORESCER</span><h2>Pequenos cuidados.<br><em>Grandes transformações.</em></h2><p>Não precisa ser perfeito. Só precisa ser seu.</p><button class="btn btn-light" data-page="bemestar">Começar meu momento <span>→</span></button></div>
+            <div class="hero-art" role="img" aria-label="Mulher relaxando em um momento de autocuidado"></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">SEU DIA, SEU RITMO</p><h2>Seu cuidado diário</h2></div><span class="subtle">Cada passo conta ♡</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon pink">💧</div><div><span>Água hoje</span><strong id="waterCount">0 <small>/ 8 copos</small></strong></div><button class="round-add" id="addWater" aria-label="Adicionar um copo de água">+</button><div class="progress-track"><i id="waterProgress"></i></div></article>
+            <article class="stat-card"><div class="stat-icon lilac">♡</div><div><span>Hábitos concluídos</span><strong id="habitCount">0 <small>/ 3 hábitos</small></strong></div><div class="progress-track"><i id="habitProgress"></i></div></article>
+            <article class="stat-card"><div class="stat-icon peach">✧</div><div><span>Seu desafio</span><strong>7 dias <small>de autocuidado</small></strong></div><button class="text-action" data-page="bemestar">Ver desafio →</button></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel"><div class="section-heading compact"><div><p class="eyebrow">PASSO A PASSO</p><h2>Hábitos de hoje</h2></div><span class="tiny-badge">DIÁRIO</span></div>
+              <div class="habit-list" id="habitList">
+                <label class="habit-item"><input type="checkbox" data-habit="water"><span class="habit-check"></span><span><strong>Beber água ao longo do dia</strong><small>Seu corpo agradece</small></span><b>💧</b></label>
+                <label class="habit-item"><input type="checkbox" data-habit="move"><span class="habit-check"></span><span><strong>Movimentar o corpo</strong><small>Nem que sejam 10 minutinhos</small></span><b>🌿</b></label>
+                <label class="habit-item"><input type="checkbox" data-habit="pause"><span class="habit-check"></span><span><strong>Fazer uma pausa para mim</strong><small>Respirar também é produtividade</small></span><b>☁️</b></label>
+              </div>
+            </section>
+            <section class="panel inspiration"><p class="eyebrow">LEMBRETE DE HOJE</p><div class="quote-mark">“</div><h3 id="dailyQuote">Você não precisa dar conta de tudo. Precisa lembrar de cuidar de você também.</h3><span>— Um lembrete do MULHER+</span><button class="text-action" id="newQuote">Outra inspiração ↻</button></section>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">ESCOLHIDOS COM CARINHO</p><h2>Explore seu universo</h2></div></div>
+          <div class="feature-grid">
+            <button class="feature-card feature-food" data-page="alimentacao"><span>🥑</span><strong>Alimentação leve</strong><small>Receitas para sua rotina</small><b>Explorar →</b></button>
+            <button class="feature-card feature-move" data-page="exercicios"><span>🧘‍♀️</span><strong>Movimente-se</strong><small>Encontre seu jeito de se mexer</small><b>Explorar →</b></button>
+            <button class="feature-card feature-beauty" data-page="beleza"><span>🌸</span><strong>Beleza & cuidado</strong><small>Rituais que fazem bem</small><b>Explorar →</b></button>
+            <button class="feature-card feature-mind" data-page="bemestar"><span>🪷</span><strong>Bem-estar</strong><small>Um espaço para respirar</small><b>Explorar →</b></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-alimentacao">
+          <div class="page-intro"><p class="eyebrow">NUTRIÇÃO COM LEVEZA</p><h1>Alimente seu <em>bem-estar.</em></h1><p class="muted">Ideias simples e gostosas para trazer mais equilíbrio à sua rotina.</p></div>
+          <div class="filter-row" id="recipeFilters"><button class="filter active" data-filter="Todas">Todas</button><button class="filter" data-filter="Café da manhã">Café da manhã</button><button class="filter" data-filter="Almoço">Almoço</button><button class="filter" data-filter="Lanches">Lanches</button><button class="filter" data-filter="Bebidas">Bebidas</button></div>
+          <div class="recipe-grid" id="recipeGrid"></div>
+          <div class="note-box">♡ As receitas são sugestões gerais. Necessidades nutricionais variam de pessoa para pessoa; procure orientação de nutricionista quando necessário.</div>
+        </section>
+
+        <section class="page" id="page-exercicios">
+          <div class="page-intro"><p class="eyebrow">MOVIMENTO É AUTOCUIDADO</p><h1>Mexa-se do <em>seu jeito.</em></h1><p class="muted">Escolha uma atividade que combine com seu momento. Respeite seus limites.</p></div>
+          <div class="workout-grid" id="workoutGrid"></div>
+          <div class="panel activity-panel"><div><p class="eyebrow">SUA EVOLUÇÃO</p><h2>Atividade de hoje</h2><p class="muted">Registre seus minutos de movimento.</p></div><div class="activity-entry"><input type="number" id="activityMinutes" min="1" max="600" placeholder="Minutos"><button class="btn" id="saveActivity">Registrar atividade</button></div><strong id="activityTotal">0 minutos registrados hoje</strong></div>
+        </section>
+
+        <section class="page" id="page-beleza">
+          <div class="page-intro"><p class="eyebrow">SEU RITUAL, SUAS REGRAS</p><h1>Beleza que vem do <em>cuidado.</em></h1><p class="muted">Informação e inspiração para seus momentos de autocuidado.</p></div>
+          <div class="beauty-grid">
+            <article class="beauty-card skin"><span>✧</span><div><small>PELE</small><h2>Uma rotina gentil</h2><p>Limpeza suave, hidratação e proteção solar são bons pontos de partida.</p></div></article>
+            <article class="beauty-card hair"><span>❀</span><div><small>CABELOS</small><h2>Cuide dos seus fios</h2><p>Observe as necessidades do seu cabelo e evite excesso de calor.</p></div></article>
+            <article class="beauty-card nails"><span>♡</span><div><small>AUTOESTIMA</small><h2>Seu jeito de florescer</h2><p>Beleza não é regra. Escolha o que faz você se sentir bem.</p></div></article>
+          </div>
+          <div class="panel"><p class="eyebrow">CHECKLIST DE AUTOCUIDADO</p><h2>Meu pequeno ritual</h2><div class="check-grid"><label><input type="checkbox" class="beauty-check"> Lavar o rosto com delicadeza</label><label><input type="checkbox" class="beauty-check"> Hidratar a pele</label><label><input type="checkbox" class="beauty-check"> Usar proteção solar durante o dia</label><label><input type="checkbox" class="beauty-check"> Reservar um tempo para mim</label></div></div>
+        </section>
+
+        <section class="page" id="page-saude">
+          <div class="page-intro"><p class="eyebrow">CONHECER É SE CUIDAR</p><h1>Saúde feminina em <em>cada fase.</em></h1><p class="muted">Informação acolhedora para você conhecer melhor seu corpo.</p></div>
+          <div class="health-grid">
+            <article class="health-card"><span>🌙</span><h3>Ciclo menstrual</h3><p>O ciclo pode variar. Observar datas, sintomas e mudanças ajuda a conhecer seu padrão.</p><button class="text-action" data-topic="cycle">Registrar meu ciclo →</button></article>
+            <article class="health-card"><span>🌺</span><h3>TPM</h3><p>Sintomas físicos e emocionais podem acontecer antes da menstruação e variam entre pessoas.</p></article>
+            <article class="health-card"><span>🌷</span><h3>Climatério e menopausa</h3><p>São fases naturais que podem trazer mudanças no sono, humor e temperatura corporal.</p></article>
+            <article class="health-card"><span>🩺</span><h3>Prevenção e exames</h3><p>Consultas periódicas ajudam a definir quais exames e cuidados fazem sentido para cada fase.</p></article>
+            <article class="health-card"><span>🤍</span><h3>Saúde íntima</h3><p>Conheça seu corpo e procure atendimento se notar dor, coceira, odor diferente ou alterações persistentes.</p></article>
+            <article class="health-card"><span>🤰</span><h3>Gestação</h3><p>O pré-natal acompanha a saúde da gestante e o desenvolvimento do bebê.</p></article>
+          </div>
+          <div class="note-box warning">Informações educativas, não são diagnóstico nem tratamento. Em caso de sintomas, dúvidas ou urgência, procure um serviço de saúde. O MULHER+ não substitui acompanhamento profissional.</div>
+          <div class="panel cycle-panel"><div><p class="eyebrow">ACOMPANHAMENTO PESSOAL</p><h2>Meu calendário menstrual</h2><p class="muted">Registro privado neste dispositivo. Não é uma previsão médica.</p></div><div class="cycle-form"><label>Início da última menstruação<input type="date" id="periodDate"></label><label>Duração média do ciclo (dias)<input type="number" id="cycleLength" min="15" max="60" value="28"></label><button class="btn" id="saveCycle">Salvar registro</button></div><p id="cycleSaved" class="success-text" aria-live="polite"></p></div>
+        </section>
+
+        <section class="page" id="page-bemestar">
+          <div class="page-intro"><p class="eyebrow">PAUSA, RESPIRE, RECOMECE</p><h1>Cuide também do que <em>você sente.</em></h1><p class="muted">Um cantinho para acolher suas emoções, sem julgamentos.</p></div>
+          <div class="wellness-grid">
+            <section class="panel mood-panel"><p class="eyebrow">COMO VOCÊ ESTÁ HOJE?</p><h2>Escolha o sentimento que mais combina com seu momento.</h2><div class="mood-options" id="moodOptions"><button data-mood="Feliz">😊<small>Feliz</small></button><button data-mood="Tranquila">😌<small>Tranquila</small></button><button data-mood="Cansada">😴<small>Cansada</small></button><button data-mood="Ansiosa">🥺<small>Ansiosa</small></button><button data-mood="Triste">🌧️<small>Triste</small></button></div><p id="moodFeedback" class="success-text" aria-live="polite"></p></section>
+            <section class="panel breathing"><p class="eyebrow">UM MINUTO PARA VOCÊ</p><h2>Respire com calma</h2><div class="breath-circle" id="breathCircle"><span id="breathText">Vamos começar?</span></div><button class="btn" id="breathBtn">Iniciar respiração</button><small>Inspire suavemente e solte o ar sem forçar.</small></section>
+          </div>
+          <section class="panel journal"><p class="eyebrow">SEU ESPAÇO SEGURO</p><h2>Diário de sentimentos</h2><p class="muted">Escreva o que quiser. Seu texto fica salvo apenas neste navegador.</p><textarea id="journalText" rows="5" placeholder="Hoje eu quero reconhecer que..."></textarea><div class="journal-actions"><span id="journalStatus">Seus pensamentos merecem acolhimento.</span><button class="btn" id="saveJournal">Salvar no dispositivo</button></div></section>
+          <section class="panel challenge"><div><p class="eyebrow">DESAFIO DE 7 DIAS</p><h2>7 dias de carinho comigo</h2><p class="muted">Pequenas atitudes para abrir espaço para você.</p></div><div id="challengeList" class="challenge-list"></div></section>
+        </section>
+
+        <section class="page" id="page-perfil">
+          <div class="page-intro"><p class="eyebrow">SEU CANTINHO</p><h1>Meu <em>perfil.</em></h1><p class="muted">Personalize sua experiência no MULHER+.</p></div>
+          <div class="profile-layout"><section class="panel profile-card"><div class="profile-avatar" id="profileAvatar">🌷</div><label class="upload-label">Escolher foto<input type="file" id="avatarUpload" accept="image/*"></label><h2 id="profileDisplayName">Minha conta</h2><p class="muted">Membro MULHER+</p></section>
+          <section class="panel profile-form"><p class="eyebrow">MEUS DADOS</p><h2>Como podemos chamar você?</h2><label>Seu nome<input id="profileName" maxlength="40" placeholder="Seu nome"></label><label>Minha meta pessoal<input id="profileGoal" maxlength="100" placeholder="Ex.: caminhar 3 vezes por semana"></label><button class="btn" id="saveProfile">Salvar perfil</button><button class="text-action danger" id="resetData">Apagar dados deste dispositivo</button></section></div>
+          <div class="note-box">Esta versão inicial salva informações localmente no navegador utilizado. Não existe conta online nem sincronização entre dispositivos até a configuração de um serviço de autenticação e banco de dados.</div>
+        </section>
+      </div>
+      <footer class="footer">MULHER+ <span>— Cuide de você. Ame quem você é. Floresça todos os dias.</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navegação inferior">
+    <button class="active" data-page="inicio"><span>⌂</span><small>Início</small></button><button data-page="alimentacao"><span>♡</span><small>Comer</small></button><button data-page="exercicios"><span>✧</span><small>Mexer</small></button><button data-page="bemestar"><span>☾</span><small>Bem-estar</small></button><button data-page="perfil"><span>◎</span><small>Perfil</small></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
