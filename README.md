@@ -1,28 +1,17 @@
 # MULHER+ 🌸
+Aplicativo frontend responsivo em um único arquivo `index.html` (HTML, CSS e JavaScript).
 
-Plataforma responsiva de autocuidado feminino, construída com HTML, CSS e JavaScript puro.
+## Publicar no GitHub Pages
+1. Crie um repositório público chamado `mulher-plus`.
+2. Envie `index.html` para a raiz do repositório.
+3. Abra **Settings → Pages**.
+4. Em **Build and deployment**, escolha **Deploy from a branch**.
+5. Selecione `main` e `/ (root)` e salve.
 
-## Como executar
-1. Baixe e extraia o ZIP.
-2. Abra a pasta `MULHER_PLUS`.
-3. Abra `index.html` no navegador. Para testar como um site, também pode usar a extensão Live Server do VS Code.
+## Recursos nesta versão
+Navegação entre seções, pesquisa básica, receitas com janela de detalhes, favoritos, hábitos diários, contador de água, registro de atividade, checklist de autocuidado, registro de humor, exercício de respiração, diário, desafio de 7 dias, perfil e calendário menstrual informativo.
 
-## Publicar no GitHub
-1. Crie um repositório no GitHub.
-2. Envie todos os arquivos e pastas desta pasta para o repositório.
-3. Em **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e a pasta `/ (root)`.
-4. Salve. O GitHub Pages publicará o site.
+## Limites importantes
+Os dados são guardados no `localStorage` do navegador e não são sincronizados entre dispositivos. Esta versão não tem autenticação real, banco de dados em nuvem ou sincronização multiusuário. Não armazene dados médicos sensíveis. Para publicação com contas individuais, integrar Firebase Authentication e Firestore com regras de segurança revisadas.
 
-## Estrutura
-- `index.html`: estrutura e conteúdo das telas.
-- `css/style.css`: identidade visual e responsividade.
-- `js/app.js`: navegação, receitas, hábitos, diário, perfil e interações.
-
-## Importante sobre dados e segurança
-Esta é uma primeira versão frontend funcional. Os registros são guardados no `localStorage` do navegador e permanecem apenas naquele dispositivo/navegador. **Ainda não há cadastro/login real, sincronização em nuvem nem banco de dados multiusuário.** Não use esta versão para guardar informações médicas sensíveis. Para habilitar contas individuais e sincronização, será necessário configurar Firebase Authentication, Firestore e regras de segurança antes de disponibilizar a plataforma ao público.
-
-## Conteúdo externo
-As fotografias são carregadas do Unsplash e os links de atividade abrem pesquisas no YouTube. É necessária conexão com a internet para esses recursos. Os links levam a resultados de busca, não a vídeos próprios incorporados.
-
-## Personalização
-Edite os arrays `recipes`, `workouts` e `quotes` em `js/app.js` para adicionar conteúdos. Revise informações de saúde com profissionais qualificados antes de publicar.
+Fotos externas dependem de conexão com a internet. Os links de exercícios abrem pesquisas no YouTube, não vídeos próprios incorporados. Conteúdos de saúde são educativos e não substituem profissionais de saúde.
