@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MULHER+ | Seu espaço de cuidado</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --pink:#e96ca8;
+ --pink2:#fce4ef;
+ --purple:#9570cb;
+ --purple2:#eee7fa;
+ --dark:#49364e;
+ --bg:#fff9fc;
+ --white:#fff;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body {
+ font-family:'DM Sans',sans-serif;
+ background:var(--bg);
+ color:var(--dark);
+}
+
+header {
+ background:linear-gradient(120deg,#f8c9df,#d9c6f5);
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo {
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ color:#713f75;
+}
+
+.logo span {color:#e45d9d}
+
+header button {
+ border:0;
+ padding:12px 20px;
+ border-radius:30px;
+ background:white;
+ color:#a34e89;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.hero {
+ padding:55px 7%;
+ display:grid;
+ grid-template-columns:1.1fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+
+.hero h1 {
+ font-family:'Playfair Display',serif;
+ font-size:48px;
+ line-height:1.15;
+ margin-bottom:18px;
+}
+
+.hero h1 span {color:var(--pink)}
+
+.hero p {
+ color:#806d82;
+ line-height:1.8;
+ margin-bottom:25px;
+}
+
+.btn {
+ background:linear-gradient(100deg,var(--pink),var(--purple));
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ cursor:pointer;
+ font-weight:bold;
+ transition:.3s;
+}
+
+.btn:hover {transform:translateY(-3px)}
+
+.hero img {
+ width:100%;
+ height:350px;
+ object-fit:cover;
+ border-radius:35px;
+}
+
+section {padding:35px 7%}
+
+.section-title {
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ margin-bottom:8px;
+}
+
+.subtitle {
+ color:#958396;
+ margin-bottom:25px;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.card {
+ background:white;
+ border-radius:22px;
+ overflow:hidden;
+ box-shadow:0 5px 25px #a77a9912;
+ transition:.3s;
+}
+
+.card:hover {transform:translateY(-5px)}
+
+.card img {
+ width:100%;
+ height:190px;
+ object-fit:cover;
+}
+
+.card-content {padding:20px}
+
+.card h3 {margin-bottom:9px}
+
+.card p {
+ font-size:14px;
+ color:#917e91;
+ line-height:1.6;
+ margin-bottom:15px;
+}
+
+.card button {
+ background:var(--pink2);
+ color:#b34e84;
+ border:0;
+ padding:10px 17px;
+ border-radius:20px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.purple {background:var(--purple2)!important;color:#8057b0!important}
+
+.water {
+ background:linear-gradient(120deg,#f9dce9,#e9ddfa);
+ padding:30px;
+ border-radius:25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.water button {
+ border:0;
+ background:white;
+ color:#a65391;
+ padding:12px 20px;
+ border-radius:25px;
+ cursor:pointer;
+}
+
+#waterCount {
+ font-size:27px;
+ font-weight:bold;
+ color:#975ba7;
+}
+
+.video {
+ background:white;
+ padding:20px;
+ border-radius:20px;
+}
+
+.video iframe {
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:15px;
+}
+
+footer {
+ background:#f3e5f0;
+ text-align:center;
+ padding:30px;
+ color:#806782;
+ margin-top:40px;
+}
+
+nav {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:18px;
+ background:white;
+}
+
+nav a {
+ text-decoration:none;
+ color:#886a89;
+ padding:9px 15px;
+ border-radius:20px;
+ font-size:14px;
+}
+
+nav a:hover {background:var(--pink2)}
+
+@media(max-width:750px) {
+ .hero {grid-template-columns:1fr;padding:35px 6%}
+ .hero h1 {font-size:38px}
+ .hero img {height:260px}
+ .grid {grid-template-columns:1fr}
+ header {padding:20px 6%}
+ .logo {font-size:25px}
+ section {padding:30px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MULHER<span>+</span> 🌷</div>
+ <button onclick="alert('Bem-vinda ao MULHER+! 💗')">
+ Meu espaço ♡
+ </button>
+</header>
+
+<nav>
+ <a href="#inicio">Início</a>
+ <a href="#alimentacao">Alimentação</a>
+ <a href="#exercicios">Exercícios</a>
+ <a href="#beleza">Beleza</a>
+ <a href="#bemestar">Bem-estar</a>
+</nav>
+
+<div class="hero" id="inicio">
+ <div>
+  <h1>Você merece se sentir <span>maravilhosa!</span></h1>
+  <p>
+   Um espaço feito para mulheres que desejam cuidar
+   do corpo, da mente e da autoestima.
+   Pequenos hábitos, grandes transformações.
+  </p>
+  <button class="btn" onclick="document.querySelector('#bemestar').scrollIntoView({behavior:'smooth'})">
+   Começar minha jornada ♡
+  </button>
+ </div>
+
+ <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900" alt="Mulher praticando yoga">
+</div>
+
+<section id="alimentacao">
+ <h2 class="section-title">🥑 Alimentação saudável</h2>
+ <p class="subtitle">Nutra seu corpo com carinho.</p>
+
+ <div class="grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700" alt="Alimentação saudável">
+   <div class="card-content">
+    <h3>Pratos equilibrados</h3>
+    <p>Aprenda a combinar alimentos e criar refeições nutritivas.</p>
+    <button onclick="alert('Dica: combine verduras, proteínas, carboidratos e boas fontes de gordura!')">Ver dica</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1494597564530-871f2b93ac55?w=700" alt="Frutas frescas">
+   <div class="card-content">
+    <h3>Frutas e vitaminas</h3>
+    <p>Descubra opções deliciosas para o seu dia.</p>
+    <button onclick="alert('Experimente uma salada de frutas com aveia!')">Ver dica</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700" alt="Suco saudável">
+   <div class="card-content">
+    <h3>Receitas naturais</h3>
+    <p>Ideias simples para variar sua alimentação.</p>
+    <button onclick="alert('Prepare um smoothie de banana com morango!')">Ver receita</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="exercicios">
+ <h2 class="section-title">🏋️ Movimento é vida</h2>
+ <p class="subtitle">Encontre uma atividade que faça você feliz.</p>
+
+ <div class="grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700" alt="Yoga">
+   <div class="card-content">
+    <h3>Yoga e alongamento</h3>
+    <p>Movimentos leves para flexibilidade e relaxamento.</p>
+    <button onclick="window.open('https://www.youtube.com/results?search_query=yoga+para+iniciantes+aula+gratuita','_blank')">Assistir aulas</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700" alt="Treino feminino">
+   <div class="card-content">
+    <h3>Treino em casa</h3>
+    <p>Exercícios para movimentar o corpo sem academia.</p>
+    <button onclick="window.open('https://www.youtube.com/results?search_query=treino+feminino+em+casa+iniciante','_blank')">Assistir aulas</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700" alt="Meditação">
+   <div class="card-content">
+    <h3>Respiração e equilíbrio</h3>
+    <p>Reserve alguns minutos para você.</p>
+    <button onclick="window.open('https://www.youtube.com/results?search_query=meditacao+guiada+gratuita','_blank')">Assistir aulas</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="beleza">
+ <h2 class="section-title">💄 Beleza e autocuidado</h2>
+ <p class="subtitle">Seu momento de se amar ainda mais.</p>
+
+ <div class="grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Skincare">
+   <div class="card-content">
+    <h3>Cuidados com a pele</h3>
+    <p>Crie uma rotina de cuidados simples e consistente.</p>
+    <button onclick="alert('Dica: limpeza suave, hidratação e protetor solar!')">Ver dicas</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700" alt="Maquiagem">
+   <div class="card-content">
+    <h3>Maquiagem</h3>
+    <p>Inspire-se e descubra sua própria beleza.</p>
+    <button onclick="window.open('https://www.youtube.com/results?search_query=maquiagem+natural+passo+a+passo','_blank')">Aprender</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700" alt="Autocuidado">
+   <div class="card-content">
+    <h3>Amor-próprio</h3>
+    <p>Cuide de si sem cobranças e sem comparações.</p>
+    <button onclick="alert('Você não precisa ser perfeita para ser incrível! 💗')">Minha mensagem</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="bemestar">
+ <h2 class="section-title">💗 Seu bem-estar diário</h2>
+ <p class="subtitle">Pequenos cuidados também são conquistas.</p>
+
+ <div class="water">
+  <div>
+   <h3>💧 Controle de água</h3>
+   <p>Registre seus copos de água hoje.</p>
+   <div id="waterCount">0 copos</div>
+  </div>
+  <button onclick="addWater()">+ Adicionar copo</button>
+  <button onclick="resetWater()">Reiniciar</button>
+ </div>
+
+ <br>
+
+ <div class="card-content" style="background:white;border-radius:20px">
+  <h3>🌸 Afirmação do dia</h3>
+  <p id="message" style="margin:15px 0">Eu sou importante, mereço cuidado e respeito.</p>
+  <button class="btn" onclick="newMessage()">Nova mensagem ♡</button>
+ </div>
+</section>
+
+<footer>
+ <h2 class="logo">MULHER<span>+</span> 🌷</h2>
+ <p>Feito com carinho para todas as mulheres.</p>
+ <p style="margin-top:10px;font-size:12px">Sua jornada, seu tempo, sua beleza.</p>
+</footer>
+
+<script>
+let water = 0;
+
+function addWater() {
+ water++;
+ document.getElementById('waterCount').innerText =
+ water + (water === 1 ? ' copo' : ' copos');
+}
+
+function resetWater() {
+ water = 0;
+ document.getElementById('waterCount').innerText = '0 copos';
+}
+
+const messages = [
+ 'Eu sou importante e mereço todo cuidado do mundo. 💗',
+ 'Meu corpo merece respeito e carinho.',
+ 'Não preciso ser perfeita para ser maravilhosa.',
+ 'Cada pequeno passo é uma grande conquista.',
+ 'Eu escolho cuidar de mim todos os dias.',
+ 'Minha beleza começa no amor que tenho por mim.',
+ 'Eu sou suficiente exatamente como sou.'
+];
+
+function newMessage() {
+ const random = Math.floor(Math.random() * messages.length);
+ document.getElementById('message').innerText = messages[random];
+}
+</script>
+
+</body>
+</html>
