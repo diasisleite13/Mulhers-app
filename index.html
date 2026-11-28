@@ -20,7 +20,9 @@
 body.modal-open{overflow:hidden}
 .modal-backdrop{position:fixed;inset:0;background:rgba(48,35,47,.42);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal-backdrop.open{display:flex}
-.recipe-modal-card{position:relative;width:min(520px,100%);max-height:min(85vh,720px);overflow:auto;background:#fff;border:1px solid #f0e1e9;border-radius:22px;padding:30px;box-shadow:0 25px 80px #49334430;animation:modalIn .2s ease}
+.recipe-modal-card{position:relative;width:min(760px,100%);max-height:min(90vh,850px);overflow:auto;background:#fff;border:1px solid #f0e1e9;border-radius:24px;padding:0;box-shadow:0 25px 80px #49334430;animation:modalIn .2s ease}
+.recipe-modal-hero{height:270px;position:relative;background:#f6e8ee;overflow:hidden;border-radius:24px 24px 0 0}.recipe-modal-hero img{width:100%;height:100%;object-fit:cover;display:block}.recipe-modal-hero:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(45,28,40,.38))}.recipe-modal-hero .modal-category{position:absolute;z-index:1;left:24px;bottom:19px;background:#ffffffed;color:#9f5d7b;border-radius:30px;padding:8px 13px;font-size:10px;font-weight:700}
+.recipe-modal-content{padding:27px 32px 32px}.recipe-modal-card h2{font:600 30px "Playfair Display";margin:7px 45px 9px 0;color:#514451}.recipe-modal-card h3{font:700 13px "DM Sans";margin:0 0 13px;color:#a45e7d}.recipe-modal-card .modal-time{display:inline-flex;gap:8px;background:#faf0f5;color:#a66a86;padding:9px 13px;border-radius:30px;font-size:10px;margin:5px 0 22px}.recipe-modal-card .modal-description{font-size:12px;line-height:1.7;color:#786e79;margin-bottom:15px}.modal-recipe-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:17px}.modal-section{background:#fcf8fa;border:1px solid #f3e9ef;border-radius:16px;padding:19px}.modal-section-title{display:flex;align-items:center;gap:9px;margin-bottom:14px}.modal-section-title span{width:30px;height:30px;border-radius:10px;background:#f7e6ee;display:grid;place-items:center}#recipeModalIngredients,#recipeModalPrep{display:grid;gap:10px}.modal-ingredient,.modal-step{display:flex;gap:9px;font-size:11px;line-height:1.6;color:#716674}.modal-ingredient:before{content:"✓";flex:0 0 17px;height:17px;border-radius:6px;background:#f4e5ed;color:#b56f8d;display:grid;place-items:center;font-size:10px;font-weight:700}.modal-step{counter-increment:step}.modal-step:before{content:counter(step);flex:0 0 23px;height:23px;border-radius:50%;background:#f1eaf7;color:#9076a7;display:grid;place-items:center;font-weight:700;font-size:10px}.modal-section:nth-child(2) #recipeModalPrep{counter-reset:step}.recipe-modal-card .modal-disclaimer{margin-top:17px;padding:13px 15px;background:#faf2f6;border-radius:12px;font-size:10px;line-height:1.6;color:#8e7a88}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .modal-close{position:absolute;right:16px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#f9edf2;color:#a85d7c;font-size:24px;cursor:pointer}
 .recipe-modal-card h2{font:600 27px "Playfair Display";margin:8px 35px 8px 0;color:#514451}
@@ -28,7 +30,7 @@ body.modal-open{overflow:hidden}
 .recipe-modal-card>p:not(.eyebrow){font-size:12px;line-height:1.75;color:#786e79}
 .recipe-modal-card .modal-time{font-size:10px;color:#b07891}
 .recipe-modal-card .modal-disclaimer{padding:12px;background:#faf2f6;border-radius:10px;font-size:10px}
-@media(max-width:520px){.recipe-modal-card{padding:24px 20px;border-radius:18px}.recipe-modal-card h2{font-size:23px}}
+@media(max-width:620px){.recipe-modal-hero{height:190px}.recipe-modal-content{padding:22px 18px 24px}.recipe-modal-card h2{font-size:24px}.modal-recipe-grid{grid-template-columns:1fr;gap:12px}.modal-section{padding:16px}.modal-backdrop{padding:10px}.recipe-modal-card{max-height:94vh;border-radius:19px}.recipe-modal-hero{border-radius:19px 19px 0 0}}
 
 </style>
 </head>
@@ -170,12 +172,12 @@ body.modal-open{overflow:hidden}
   <div class="modal-backdrop" id="recipeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
     <section class="recipe-modal-card">
       <button class="modal-close" id="recipeModalClose" aria-label="Fechar detalhes">×</button>
-      <p class="eyebrow" id="recipeModalCategory">RECEITA</p>
-      <h2 id="recipeModalTitle">Detalhes da receita</h2>
-      <p class="modal-time">◷ <span id="recipeModalTime"></span></p>
-      <h3>Ingredientes</h3><p id="recipeModalIngredients"></p>
-      <h3>Modo de preparo</h3><p id="recipeModalPrep"></p>
-      <p class="modal-disclaimer">Sugestão culinária geral. Adapte os ingredientes às suas necessidades e preferências.</p>
+      <div class="recipe-modal-hero"><img id="recipeModalImage" src="" alt="Foto da receita"><span class="modal-category" id="recipeModalCategory">RECEITA</span></div>
+      <div class="recipe-modal-content"><p class="eyebrow">FEITO COM CARINHO PARA VOCÊ</p><h2 id="recipeModalTitle">Detalhes da receita</h2>
+      <p class="modal-description" id="recipeModalDescription"></p><p class="modal-time">◷ <span id="recipeModalTime"></span> <span>·</span> Receita prática</p>
+      <div class="modal-recipe-grid"><section class="modal-section"><div class="modal-section-title"><span>🥑</span><h3>Ingredientes</h3></div><div id="recipeModalIngredients"></div></section>
+      <section class="modal-section"><div class="modal-section-title"><span>👩‍🍳</span><h3>Modo de preparo</h3></div><div id="recipeModalPrep"></div></section></div>
+      <p class="modal-disclaimer">🌷 Dica MULHER+: adapte os ingredientes às suas preferências e necessidades. Se você tem alergias ou restrições alimentares, procure orientação profissional.</p></div>
     </section>
   </div>
 \n  <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -231,7 +233,7 @@ recipeModal.addEventListener("click",e=>{if(e.target===recipeModal)closeRecipeMo
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&recipeModal.classList.contains("open"))closeRecipeModal()});
 
 $("#recipeFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderRecipes(b.dataset.filter)});
-$("#recipeGrid").addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){let arr=store.get("favorites",[]);arr=arr.includes(fav.dataset.fav)?arr.filter(x=>x!==fav.dataset.fav):[...arr,fav.dataset.fav];store.set("favorites",arr);renderRecipes($(".filter.active")?.dataset.filter||"Todas");toast("Favoritos atualizados ♡");return}const d=e.target.closest("[data-recipe]");if(d){const r=recipes[Number(d.dataset.recipe)];if(!r)return;$("#recipeModalTitle").textContent=r.name;$("#recipeModalCategory").textContent=r.cat;$("#recipeModalTime").textContent=r.time;$("#recipeModalIngredients").textContent=r.ingredients;$("#recipeModalPrep").textContent=r.prep;$("#recipeModal").classList.add("open");$("#recipeModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open")}});
+$("#recipeGrid").addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){let arr=store.get("favorites",[]);arr=arr.includes(fav.dataset.fav)?arr.filter(x=>x!==fav.dataset.fav):[...arr,fav.dataset.fav];store.set("favorites",arr);renderRecipes($(".filter.active")?.dataset.filter||"Todas");toast("Favoritos atualizados ♡");return}const d=e.target.closest("[data-recipe]");if(d){const r=recipes[Number(d.dataset.recipe)];if(!r)return;$("#recipeModalTitle").textContent=r.name;$("#recipeModalCategory").textContent=r.cat;$("#recipeModalTime").textContent=r.time;$("#recipeModalDescription").textContent=r.desc;$("#recipeModalImage").src=`https://images.unsplash.com/${r.img}?auto=format&fit=crop&w=1200&q=85`;$("#recipeModalImage").alt=`Foto de ${r.name}`;$("#recipeModalIngredients").innerHTML=r.ingredients.split(/,| e /i).map(x=>x.trim()).filter(Boolean).map(x=>`<div class="modal-ingredient">${safeText(x)}</div>`).join("");$("#recipeModalPrep").innerHTML=r.prep.split(/(?<=[.!?])\s+/).filter(Boolean).map(x=>`<div class="modal-step">${safeText(x)}</div>`).join("");$("#recipeModal").classList.add("open");$("#recipeModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open")}});
 $("#workoutGrid").innerHTML=workouts.map(w=>`<article class="workout-card"><span>${w[0]}</span><h3>${w[1]}</h3><p>${w[2]}</p><a href="${w[3]}" target="_blank" rel="noopener noreferrer">Encontrar vídeos gratuitos ↗</a></article>`).join("");
 let activity=store.get("activity_"+todayKey,0);function showActivity(){$("#activityTotal").textContent=`${activity} minutos registrados hoje`}showActivity();$("#saveActivity").addEventListener("click",()=>{const n=Number($("#activityMinutes").value);if(!Number.isInteger(n)||n<1||n>600){toast("Informe um número de minutos entre 1 e 600.");return}activity+=n;store.set("activity_"+todayKey,activity);$("#activityMinutes").value="";showActivity();toast("Atividade registrada. Parabéns por se movimentar! ✨")});
 $("#newQuote").addEventListener("click",()=>{$("#dailyQuote").textContent=quotes[Math.floor(Math.random()*quotes.length)]});
